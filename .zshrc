@@ -2,7 +2,7 @@
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
 # Path to your oh-my-zsh installation.
-export ZSH=/Users/aaronmandle/.oh-my-zsh
+export ZSH="$HOME/.oh-my-zsh"
 
 # Set name of the theme to load. Optionally, if you set this to "random"
 # it'll load a random theme each time that oh-my-zsh is loaded.
@@ -32,7 +32,7 @@ HYPHEN_INSENSITIVE="true"
 # ENABLE_CORRECTION="true"
 
 # Uncomment the following line to display red dots whilst waiting for completion.
-# COMPLETION_WAITING_DOTS="true"
+COMPLETION_WAITING_DOTS="true"
 
 # Uncomment the following line if you want to disable marking untracked files
 # under VCS as dirty. This makes repository status check for large repositories
@@ -51,7 +51,7 @@ HYPHEN_INSENSITIVE="true"
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git, vagrant)
+plugins=(git)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -81,21 +81,21 @@ DEFAULT_USER="aaronmandle"
 # For a full list of active aliases, run `alias`.
 #
 
-alias "r"="cd $HOME/affirm/all-the-things"
+export PATH=/opt/homebrew/bin:$PATH
+
+alias r="cd ~/code"
+alias co="git checkout"
+alias d="git diff HEAD"
+alias cd="z"
+alias ll="lsd --color auto -a --long -h"
 alias "f"="open ."
-alias "d"="git diff head"
 alias "i"="ptpython"
 alias "b"="git for-each-ref --sort=-committerdate refs/heads --format='%(HEAD)%(color:yellow)%(refname:short)|%(color:bold green)%(committerdate:relative)|%(color:reset)%(subject)|%(color:magenta)%(authorname)%(color:reset)'|column -ts'|'| head -n 20"
-alias "co"="git checkout"
+alias track='__track() { git branch --set-upstream-to=origin/$(git rev-parse --abbrev-ref HEAD) $(git rev-parse --abbrev-ref HEAD); }; __track'
+alias qr="qrencode -o - -t ansiutf8"
+alias code="npx @anthropic-ai/claude-code"
 alias "branchlog"="git log HEAD ^master --no-merges"
-alias "vs"="ssh vagrant@127.0.0.1 -p 2222 -i /Users/aaronmandle/.vagrant.d/boxes/vagrant-latest/148/virtualbox/vagrant_private_key -t 'cd ~/platform && bash'"
-alias pyc-clean='find . -name "*.pyc" -exec rm -f {} \;'
-alias watch='_() { while :; do clear; $1; sleep 2; done }; _'
-alias remove-merged='git branch --merged master | grep -v "\* master" | xargs -n 1 git branch -d'
-alias trigger_build='/usr/local/bin/affirm.jenkins'
-alias weather='curl -s  http://wttr.in/94107| head -n 38'
-alias v='source ~/affirm/all-the-things/deployable/monolith/src/.venv/bin/activate'
-alias vdp='source ~/affirm/all-the-things/deployable/data-platform/src/.venv/bin/activate'
+alias weather='curl -s  http://wttr.in/94062| head -n 38'
 }
 HISATSIZE=10000000
 SAVEHISAT=10000000
@@ -103,13 +103,7 @@ setopt append_history
 setopt share_history
 setopt inc_append_history
 
+# zoxide
+eval "$(zoxide init zsh)"
+eval "$(fzf --zsh)"
 
-export PATH=~/diff-so-fancy:$PATH
-export PATH=$PATH:/Users/aaronmandle/arcanist/arcanist/bin
-export PATH=/usr/local/sbin:/usr/local/opt/python/libexec/bin:$PATH
-export PATH=/usr/local/Cellar/openssl/1.0.2n/bin:$PATH   # use the brew installed openssl, may need to update this path to use newer versions
-
-test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
-
-source ~/.iterm2_shell_integration.zsh
-eval "$(pyenv init -)"
